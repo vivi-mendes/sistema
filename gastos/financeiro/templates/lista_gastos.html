@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Gastos Financeiros</title>
+   <link rel="stylesheet" href="{% static 'meu_app/css/style.css' %}">
+</head>
+<body>
+ <header>
+<h1>Gastos Financeiros</h1>
+</header>
+<main>
+     <a href="/">Total de Gastos</a>
+     <a href="/novo/">Adicionar Gasto</a>
+</main>
+<div>
+  
+<h2>Total: R$ {{ total }}</h2>
+
+<ul>
+{% for g in gastos %}
+    <li>
+        <b>{{ g.descricao }}</b> — R${{ g.valor }} ({{ g.categoria }}) | {{ g.data }}
+
+        <form action="{% url 'remover_gasto' gasto_id=g.id %}" method="POST" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit">
+                Remover
+            </button>
+        </form>
+
+    </li>
+{% endfor %}
+</ul>
+</div>
+</body>
+</html>
